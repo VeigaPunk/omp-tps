@@ -1,0 +1,17 @@
+[project]
+name = "omp-tps"
+version = "0.1.0"
+description = "Measure time to first token, throughput and projected response time for OMP chat models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+omp-tps = "omp_tps:cli"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "omp_tps"
