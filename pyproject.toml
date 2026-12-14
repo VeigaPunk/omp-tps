@@ -1,13 +1,41 @@
 [project]
 name = "omp-tps"
-version = "0.1.0"
+version = "0.2.0"
 description = "Measure time to first token, throughput and projected response time for OMP chat models"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "VeigaPunk" },
+]
+keywords = ["benchmark", "cli", "llm", "omp", "time-to-first-token", "throughput"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Benchmark",
+    "Topic :: Utilities",
+]
 dependencies = []
 
 [project.scripts]
 omp-tps = "omp_tps:cli"
+
+[project.urls]
+Homepage = "https://github.com/VeigaPunk/omp-tps"
+Repository = "https://github.com/VeigaPunk/omp-tps"
+Issues = "https://github.com/VeigaPunk/omp-tps/issues"
+Changelog = "https://github.com/VeigaPunk/omp-tps/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]
@@ -15,3 +43,10 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-name = "omp_tps"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
