@@ -3,7 +3,6 @@
 import importlib
 import io
 import json
-import re
 import subprocess
 import sys
 import tempfile
@@ -18,7 +17,7 @@ from omp_tps.metrics import PROBES
 
 cli = importlib.import_module("omp_tps.cli")
 
-TMP_ROOT = Path("/fast/scratch/omp-tps-public/tmp")
+TMP_ROOT = Path(tempfile.gettempdir())
 TMP_ROOT.mkdir(parents=True, exist_ok=True)
 _REAL_MKDTEMP = tempfile.mkdtemp
 

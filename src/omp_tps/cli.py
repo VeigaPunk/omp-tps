@@ -142,17 +142,18 @@ def main() -> int:
             print("\n" + EFFORT_NOTE)
         return 0
 
-    if fallback:
-        global_notes.insert(0, EFFORT_NOTE)
     if args.json:
-        print(json.dumps(json_document(metadata, rows, global_notes), indent=2, ensure_ascii=False, allow_nan=False))
+        json_notes = ([EFFORT_NOTE] if fallback else []) + global_notes
+        print(json.dumps(json_document(metadata, rows, json_notes), indent=2, ensure_ascii=False, allow_nan=False))
     else:
         if not args.no_served:
             print("\nDisclosed versus served:\n")
             print(served_table(rows))
+        if fallback:
+            print("\n" + EFFORT_NOTE)
         if global_notes or any(row.notes for row in rows):
             print("\nNotes:\n")
-            print("\n".join(global_notes + [item for row in rows for item in row.notes]))
+            print("\n".join([item for row in rows for item in row.notes] + global_notes))
     incomplete = any(row.outcome.valid != probes for row in rows)
     return 130 if interrupted else int(incomplete)
 

@@ -22,7 +22,7 @@ from omp_tps.probe import (
 )
 from omp_tps.render import cells, note, status
 
-TMP_ROOT = Path("/fast/scratch/omp-tps-public/tmp")
+TMP_ROOT = Path(tempfile.gettempdir())
 TMP_ROOT.mkdir(parents=True, exist_ok=True)
 _REAL_MKDTEMP = tempfile.mkdtemp
 

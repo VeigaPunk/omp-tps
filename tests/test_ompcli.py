@@ -60,7 +60,7 @@ class CaptureTest(unittest.TestCase):
         return subprocess.CompletedProcess(["omp"], 0, payload, "")
 
     def test_capture_sets_independent_env_and_preserves_cwd(self):
-        cwd = Path("/fast/scratch/omp-tps-public/capture-cwd")
+        cwd = Path("capture-cwd")
         with mock.patch.dict(os.environ, {"OMP_TEST_EXISTING": "kept"}, clear=True), \
                 mock.patch.object(ompcli.subprocess, "run", return_value=self.done()) as run:
             result = ompcli.omp("models", capture=True, cwd=cwd)
@@ -76,7 +76,7 @@ class CaptureTest(unittest.TestCase):
         self.assertIs(run.call_args.kwargs["cwd"], cwd)
 
     def test_capture_false_does_not_set_pi_req_debug(self):
-        cwd = Path("/fast/scratch/omp-tps-public/plain-cwd")
+        cwd = Path("plain-cwd")
         with mock.patch.dict(os.environ, {"OMP_TEST_EXISTING": "kept"}, clear=True), \
                 mock.patch.object(ompcli.subprocess, "run", return_value=self.done()) as run:
             result = ompcli.omp("models", cwd=cwd)

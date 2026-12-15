@@ -3,7 +3,6 @@
 import unittest
 
 from support import buffered, failed, streamed
-from omp_tps import metrics
 from omp_tps.metrics import PROBES, STALLED, classify, problem
 
 
