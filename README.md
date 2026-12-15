@@ -80,7 +80,7 @@ Run: 2026-12-15 00:02:14 UTC | omp: omp/19.6.0 | Probes per model: 1 | Max outpu
 Disclosed versus served:
 
 | Model | Disclosed name | Ctx | Max tokens | Thinking | Input | Endpoint | Wire model | Reported model | System fingerprint | Wire effort | Reasoning tokens | Output tokens (median) | Flags |
-|---|---|---:|---:|---|---|---|---|---|---|---|---|---|---:|---:|---|
+|---|---|---:|---:|---|---|---|---|---|---|---|---:|---:|---|
 | `opencode-go/deepseek-v4.1-flash` | DeepSeek V4.1 Flash 1214 | 1M | 384000 | low, high, max | text, image | https://opencode.ai/inference/go/v1/chat/completions | deepseek-v4.1-flash | deepseek-v4.1-flash | — | max | yes | 2048 | — |
 ```
 
