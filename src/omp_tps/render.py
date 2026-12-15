@@ -122,7 +122,7 @@ def throughput_row(row: Row, probes: int = PROBES) -> str:
 
 
 def _text(value: object) -> str:
-    if value is None or value == []:
+    if value is None or value == "" or value == []:
         return "—"
     if isinstance(value, (list, tuple)):
         value = ", ".join(str(item) for item in value)

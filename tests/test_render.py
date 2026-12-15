@@ -190,10 +190,13 @@ class ServedTableTest(unittest.TestCase):
     def test_special_values_and_capture_unavailable(self):
         no_effort = Served(
             enabled=True,
-            samples=[make_sample(effort=None, reasoning_tokens=None, output_tokens=None)],
+            samples=[
+                make_sample(effort=None, reasoning_tokens=None, output_tokens=None, system_fingerprint="")
+            ],
         )
         row = make_row(served=no_effort)
         values = served_table([row]).splitlines()[2].split(" | ")
+        self.assertEqual(values[9], "—")
         self.assertEqual(values[10:13], ["not sent", "—", "—"])
 
         reasoning_none = Served(
